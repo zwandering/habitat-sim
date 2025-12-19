@@ -8,6 +8,9 @@ option(BUILD_WITH_CUDA "Build Habitat-Sim with CUDA features enabled -- Requires
        OFF
 )
 
+set(CMAKE_CUDA_COMPILER "/usr/local/cuda-12.2/bin/nvcc")
+set(CMAKE_CUDA_ARCHITECTURES 52 60 61 75 86 89)
+
 if(BUILD_WITH_CUDA)
   project(esp LANGUAGES C CXX CUDA)
   find_library(CUDART_LIBRARY cudart ${CMAKE_CUDA_IMPLICIT_LINK_DIRECTORIES})
